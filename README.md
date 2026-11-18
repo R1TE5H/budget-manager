@@ -25,8 +25,8 @@ Then drop the `uv run` prefix from the commands below.
 
 ```bash
 uv run budget-manager --help
-uv run budget-manager add expense food 18.50 --date 2026-09-04  # kind, category, amount
-uv run budget-manager add income salary 3200 --currency USD      # date defaults to today, currency to EUR
+uv run budget-manager add --kind expense --category food --amount 18.50 --date 2026-09-04
+uv run budget-manager add --kind income --category salary --amount 3200 --currency USD  # date defaults to today, currency to EUR
 uv run budget-manager list                                       # everything
 uv run budget-manager list --currency EUR --kind expense          # filters can be combined
 uv run budget-manager list --month 2026-09 --category food
@@ -47,13 +47,13 @@ Exit codes: `0` success, `1` input rejected (message on stderr, nothing saved),
 ## Example
 
 ```text
-$ uv run budget-manager add expense pets 3
+$ uv run budget-manager add --kind expense --category pets --amount 3
 Error: expense category must be one of: food, groceries, ..., other (got 'pets')
 
-$ uv run budget-manager add expense food -3
+$ uv run budget-manager add --kind expense --category food --amount -3
 Error: amount must be > 0 (got '-3')
 
-$ uv run budget-manager add expense food 18.50 --date 2026-09-21
+$ uv run budget-manager add --kind expense --category food --amount 18.50 --date 2026-09-21
 Added: 2026-09-21  expense  food                18.50 EUR  85cd64a9-…
 
 $ uv run budget-manager report --month 2026-09
@@ -102,7 +102,7 @@ Sample data:
 uv run pytest
 ```
 
-27 tests cover normal cases, boundaries (amount `0.01` / `0` / 3 decimals, leap
+28 tests cover normal cases, boundaries (amount `0.01` / `0` / 3 decimals, leap
 day vs. `2026-02-30`), malformed CSV rows, save → load round-trips, undo after a
 restart, and the full add → list → report → undo journey through the CLI.
 

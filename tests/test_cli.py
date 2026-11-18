@@ -17,7 +17,7 @@ def db(tmp_path):
 
 
 def test_add_list_report_undo(db, capsys):
-    assert main(["--file", db, "add", "expense", "food", "18.50", "--date", "2026-10-01"]) == 0
+    assert main(["--file", db, "add", "--kind", "expense", "--category", "food", "--amount", "18.50", "--date", "2026-10-01"]) == 0
     assert main(["--file", db, "list", "--month", "2026-10"]) == 0
     assert "1 transaction(s)" in capsys.readouterr().out
 
@@ -35,8 +35,15 @@ def test_list_with_no_filters_shows_everything(db, capsys):
 
 
 def test_add_negative_amount_is_rejected(db, capsys):
-    assert main(["--file", db, "add", "expense", "food", "-5"]) == 1
+    assert main(["--file", db, "add", "--kind", "expense", "--category", "food", "--amount", "-5"]) == 1
     assert capsys.readouterr().err == "Error: amount must be > 0 (got '-5')\n"
+
+
+def test_add_requires_kind_category_and_amount(db, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--file", db, "add", "--kind", "expense", "--category", "food"])
+    assert exc.value.code == 2
+    assert "the following arguments are required: --amount" in capsys.readouterr().err
 
 
 def test_bad_filter_is_rejected(db, capsys):

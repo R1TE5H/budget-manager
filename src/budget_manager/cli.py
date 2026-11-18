@@ -17,9 +17,9 @@ def build_parser():
     commands = parser.add_subparsers(dest="command", required=True)
 
     add = commands.add_parser("add", help="add an income or expense")
-    add.add_argument("kind", help="income or expense")
-    add.add_argument("category", help="e.g. food, housing, salary")
-    add.add_argument("amount", help="e.g. 18.50")
+    add.add_argument("--kind", required=True, help="income or expense")
+    add.add_argument("--category", required=True, help="e.g. food, housing, salary")
+    add.add_argument("--amount", required=True, help="e.g. 18.50")
     add.add_argument("--currency", default="EUR", help="USD, EUR, JPY, CHF or CAD (default: EUR)")
     add.add_argument("--date", default=date.today().isoformat(), help="YYYY-MM-DD (default: today)")
 

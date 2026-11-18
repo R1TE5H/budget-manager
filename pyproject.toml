@@ -1,0 +1,23 @@
+[project]
+name = "budget-manager"
+version = "0.1.0"
+description = "Interactive personal budget manager: add, list and report validated transactions stored in CSV."
+readme = "README.md"
+authors = [
+    { name = "Ritesh Persaud", email = "riteshpersaud2003@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+budget-manager = "budget_manager.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.12.22,<0.13.0"]
+build-backend = "uv_build"

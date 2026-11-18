@@ -1,0 +1,14 @@
+id,date,kind,category,amount,currency
+4c7e9a1b-6d2f-4a8c-9e1b-2f4a6c8e0b1d,2026-09-21,expense,food,15.30,EUR
+8c2e4a6b-6d4f-4b0c-9e3a-3e5b7d9f1a3c,2026-09-21,expense,food,-12.00,EUR
+9d3f5b7c-7e5a-4c1d-8f4b-5b7d9f1a3c5e,2026-09-22,expense,groceries,0,EUR
+ae4a6c8d-8f6b-4d2e-9a5c-7d9f1a3c5e7a,2026-09-23,expense,pets,35.00,EUR
+bf5b7d9e-9a7c-4e3f-8b6d-9f1a3c5e7a9c,2026-02-30,expense,food,9.90,EUR
+c06c8e0f-0b8d-4f4a-9c7e-1a3c5e7a9c1e,2026-09-25,expense,transport,12.5.0,EUR
+d17d9f1a-1c9e-4a5b-8d8f-3c5e7a9c1e3a,2026-09-26,refund,shopping,20.00,EUR
+e28e0a2b-2d0f-4b6c-9e9a-5e7a9c1e3a5c,2026-09-27,expense,utilities,60.00,GBP
+f39f1b3c-3e1a-4c7d-8f0b-7a9c1e3a5c7e,2026-09-28,expense,salary,500.00,EUR
+0a4a2c4d-4f2b-4d8e-9a1c-9c1e3a5c7e9a,2026-09-29,expense,food,,EUR
+1b5b3d5e-5a3c-4e9f-8b2d-1e3a5c7e9a1c,2026-09-30,expense,food,18.555,EUR
+4c7e9a1b-6d2f-4a8c-9e1b-2f4a6c8e0b1d,2026-09-22,expense,food,15.30,EUR
+3f8a9c12-4b2e-4f1a-9c8d-1e2f3a4b5c6d,2026-09-30,income,salary,3200.00,EUR

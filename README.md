@@ -31,6 +31,33 @@ uv run budget-manager import data/import_example.csv         # import valid rows
 
 Run `uv run budget-manager --help` to see all options.
 
+## Example
+
+```text
+$ uv run budget-manager add --kind expense --category food --amount -3
+Error: amount must be > 0 (got '-3')
+
+$ uv run budget-manager add --kind expense --category food --amount 18.50 --date 2026-09-21
+Added: 2026-09-21  expense  food                18.50 EUR  b3890134-…
+
+$ uv run budget-manager report --month 2026-09
+[EUR]
+  Income:      3300.00
+  Expenses:    1988.95
+  Balance:     1311.05
+    housing           1150.00
+    ...
+
+$ uv run budget-manager undo
+Removed: 2026-09-21  expense  food                18.50 EUR  b3890134-…
+
+$ uv run budget-manager import data/import_example.csv
+Skipped Row 3: amount must be > 0 (got '-12.00')
+Skipped Row 4: amount must be > 0 (got '0')
+...
+Imported 1 transaction(s), skipped 12
+```
+
 ## Data rules
 
 CSV columns: `id,date,kind,category,amount,currency`. All columns are required.

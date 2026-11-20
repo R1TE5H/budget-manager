@@ -16,8 +16,6 @@ class Budget:
         self.transactions, self.errors = load_transactions(path)
 
     def save(self, transactions):
-        # Saving rewrites the file from valid rows only, so refuse if any rows
-        # were invalid -- otherwise they would be silently deleted.
         if self.errors:
             raise BudgetError(f"{self.path} has {len(self.errors)} invalid row(s); fix them before making changes")
         save_transactions(self.path, transactions)

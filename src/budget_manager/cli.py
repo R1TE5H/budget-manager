@@ -1,5 +1,3 @@
-"""Command-line interface: parses arguments, calls the service, prints results."""
-
 import argparse
 import sys
 from datetime import date

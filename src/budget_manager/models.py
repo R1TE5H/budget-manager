@@ -1,5 +1,4 @@
 import uuid
-from dataclasses import dataclass, field
 from enum import StrEnum
 
 from budget_manager.validation import parse_amount, parse_choice, parse_date
@@ -56,20 +55,20 @@ def parse_currency(value):
     return parse_choice(value, list(Currency), "currency")
 
 
-@dataclass
 class Transaction:
     """Fields are checked when the transaction is created, so an invalid one can't exist."""
-
-    date: str
-    kind: Kind
-    category: Category
-    amount: float
-    currency: Currency
-    id: str = field(default_factory=lambda: str(uuid.uuid4()))
-
-    def __post_init__(self):
-        self.date = parse_date(self.date)
-        self.kind = parse_kind(self.kind)
-        self.category = parse_category(self.category, self.kind)
-        self.amount = parse_amount(self.amount)
-        self.currency = parse_currency(self.currency)
+    def __init__(
+            self,
+            date: str,
+            kind: Kind,
+            category: Category,
+            amount: float,
+            currency: Currency,
+            id: str | None = None,
+    ):
+        self.date = parse_date(date)
+        self.kind = parse_kind(kind)
+        self.category = parse_category(category, self.kind)
+        self.amount = parse_amount(amount)
+        self.currency = parse_currency(currency)
+        self.id = id if id is not None else str(uuid.uuid4())

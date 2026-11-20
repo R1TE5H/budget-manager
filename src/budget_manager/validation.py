@@ -5,13 +5,13 @@ from datetime import datetime
 class ValidationError(ValueError):
     pass
 
-def required(value, field):
+def required(value: str, field: str) -> ValidationError | str:
     if value is None or str(value).strip() == "":
         raise ValidationError(f"{field} is required")
     return str(value).strip()
 
 
-def parse_date(value):
+def parse_date(value: str) -> datetime | ValidationError:
     text = required(value, "date")
     try:
         return datetime.strptime(text, "%Y-%m-%d").date().isoformat()
@@ -19,7 +19,7 @@ def parse_date(value):
         raise ValidationError(f"date must be a real date in YYYY-MM-DD format (got {text!r})")
 
 
-def parse_month(value):
+def parse_month(value: str) -> datetime | ValidationError:
     text = required(value, "month")
     try:
         return datetime.strptime(text, "%Y-%m").strftime("%Y-%m")
@@ -27,7 +27,7 @@ def parse_month(value):
         raise ValidationError(f"month must use YYYY-MM format (got {text!r})")
 
 
-def parse_amount(value):
+def parse_amount(value: str) -> float | ValidationError:
     text = required(value, "amount")
     try:
         amount = float(text)
@@ -40,7 +40,7 @@ def parse_amount(value):
     return amount
 
 
-def parse_choice(value, options, field):
+def parse_choice(value: str, options, field: str) -> ValidationError | str:
     """Match value against a list of enum members, ignoring case."""
     text = required(value, field)
     for option in options:

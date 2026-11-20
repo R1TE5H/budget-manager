@@ -8,9 +8,8 @@ from budget_manager.validation import ValidationError
 FIELDNAMES = ["id", "date", "kind", "category", "amount", "currency"]
 
 
-def load_transactions(path):
-    """Return (valid transactions, error messages). Errors look like
-    "Row 4: amount must be > 0 (got '-5')", where 4 is the line in the file."""
+def load_transactions(path: str):
+    """Return (valid transactions, error messages). Errors are a string"""
     path = Path(path)
     transactions, errors = [], []
     if not path.exists():

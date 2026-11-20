@@ -72,3 +72,6 @@ class Transaction:
         self.amount = parse_amount(amount)
         self.currency = parse_currency(currency)
         self.id = id if id is not None else str(uuid.uuid4())
+
+    def __eq__(self, other):
+        return isinstance(other, Transaction) and vars(self) == vars(other)

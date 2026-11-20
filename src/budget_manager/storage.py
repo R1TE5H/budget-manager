@@ -1,5 +1,4 @@
 import csv
-from dataclasses import asdict
 from pathlib import Path
 
 from budget_manager.models import Transaction
@@ -45,5 +44,6 @@ def save_transactions(path, transactions):
         writer = csv.DictWriter(f, fieldnames=FIELDNAMES, lineterminator="\n")
         writer.writeheader()
         for t in transactions:
-            writer.writerow({**asdict(t), "amount": f"{t.amount:.2f}"})
+            row = {name: getattr(t, name) for name in FIELDNAMES}
+            writer.writerow({**row, "amount": f"{t.amount:.2f}"})
     temp.replace(path)

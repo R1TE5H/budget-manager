@@ -1,7 +1,9 @@
-# Budget Manager — Release 1
+# Budget Manager — Release 2
 
-A command-line budget manager. It stores transactions in a CSV file and
-validates every input before saving it.
+A command-line budget manager. It stores transactions in a CSV file,
+validates every input before saving it, and analyses the data with pandas.
+
+Reviewed commit: `TODO`
 
 ## Setup
 
@@ -22,14 +24,18 @@ uv run budget-manager list --month 2026-09 --category food   # filters are optio
 uv run budget-manager report --month 2026-09                 # totals per currency
 uv run budget-manager undo                                   # remove the last added transaction
 uv run budget-manager import data/import_example.csv         # import valid rows from another CSV
+uv run budget-manager analyse data/sample_transactions.csv   # pandas analysis of a file
+uv run budget-manager analyse data/sample_transactions.csv --month 2026-10 --category food   # filters are optional
+uv run budget-manager export data/sample_transactions.csv --out reports   # write the reports as CSV
 ```
 
 - `--date` defaults to today and `--currency` defaults to EUR.
 - `list` filters: `--month`, `--category`, `--kind`, `--currency`.
-- The database is `data/sample_transactions.csv` (20 example rows). Use `--file PATH` before the command to pick another file.
+- The database is `data/sample_transactions.csv` (34 example rows). Use `--file PATH` before the command to pick another file.
+- `analyse` and `export` only read the file. Invalid rows are listed with a reason and left out. Every row with a duplicate id is invalid.
+- `export` writes `monthly_summary.csv`, `category_ranking.csv` and `invalid_rows.csv`.
+- Totals are per currency. Category share = category total / total expenses in that currency (`N/A` if there are none).
 - Exit codes: `0` success, `1` invalid input (nothing is saved), `2` wrong usage.
-
-Run `uv run budget-manager --help` to see all options.
 
 ## Example
 
@@ -37,25 +43,18 @@ Run `uv run budget-manager --help` to see all options.
 $ uv run budget-manager add --kind expense --category food --amount -3
 Error: amount must be > 0 (got '-3')
 
-$ uv run budget-manager add --kind expense --category food --amount 18.50 --date 2026-09-21
-Added: 2026-09-21  expense  food                18.50 EUR  b3890134-…
+$ uv run budget-manager analyse data/sample_transactions.csv
+data/sample_transactions.csv: 34 row(s), 34 valid, 0 invalid
 
-$ uv run budget-manager report --month 2026-09
-[EUR]
-  Income:      3300.00
-  Expenses:    1988.95
-  Balance:     1311.05
-    housing           1150.00
-    ...
+== Overview (per currency) ==
+currency  transactions  income  expenses  balance
+     EUR            25 6500.00   3536.65  2963.35
+     ...
 
-$ uv run budget-manager undo
-Removed: 2026-09-21  expense  food                18.50 EUR  b3890134-…
-
-$ uv run budget-manager import data/import_example.csv
-Skipped Row 3: amount must be > 0 (got '-12.00')
-Skipped Row 4: amount must be > 0 (got '0')
+$ uv run budget-manager analyse data/invalid_transactions.csv
+Invalid row 3 (id 'inv-02'): duplicate id 'inv-02' (rows 3, 5)
+Invalid row 6 (id 'inv-05'): date must be a real date in YYYY-MM-DD format (got '2026-02-30')
 ...
-Imported 1 transaction(s), skipped 12
 ```
 
 ## Data rules
@@ -64,15 +63,21 @@ CSV columns: `id,date,kind,category,amount,currency`. All columns are required.
 
 | Field | Rule |
 |---|---|
-| `id` | unique (generated automatically) |
+| `id` | required and unique (generated automatically) |
 | `date` | a real date in `YYYY-MM-DD` format |
 | `kind` | `income` or `expense` |
 | `category` | income: salary, freelance, investments, gift, other. expense: food, groceries, shopping, housing, utilities, transport, healthcare, entertainment, subscriptions, travel, education, other |
-| `amount` | greater than 0, with at most 2 decimals |
+| `amount` | a finite number greater than 0, with at most 2 decimals |
 | `currency` | USD, EUR, JPY, CHF, CAD |
 
-Input is case-insensitive. `data/import_example.csv` has 1 valid row and 12
-invalid ones, so you can see how validation works.
+Input is case-insensitive. `data/import_example.csv` and `data/invalid_transactions.csv`
+have invalid rows, so you can see how validation works.
+
+## Findings
+
+- Housing is 65.03% of EUR expenses (2300.00 of 3536.65).
+- The EUR balance went from 1329.55 in September to 1633.80 in October.
+- Limitation: the sample is small and made up, and CAD, CHF and JPY have one transaction each.
 
 ## Test
 

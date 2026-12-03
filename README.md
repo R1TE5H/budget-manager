@@ -3,6 +3,8 @@
 A command-line budget manager. It stores transactions in a CSV file,
 validates every input before saving it, and analyses the data with pandas.
 
+## Commit to be Graded
+`be1e233ac1d5a598543f29b86cad0b34af4f84fd` is the commit containing the changes for `pandas`.
 
 ## Setup
 

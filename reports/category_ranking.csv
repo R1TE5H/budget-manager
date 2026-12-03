@@ -1,0 +1,16 @@
+currency,category,total_expenses,currency_total_expenses,share_of_expenses_pct
+CAD,education,49.99,49.99,100.00
+CHF,healthcare,55.00,55.00,100.00
+EUR,housing,2300.00,3536.65,65.03
+EUR,travel,310.00,3536.65,8.77
+EUR,groceries,276.90,3536.65,7.83
+EUR,utilities,183.55,3536.65,5.19
+EUR,shopping,175.40,3536.65,4.96
+EUR,food,94.35,3536.65,2.67
+EUR,transport,84.00,3536.65,2.38
+EUR,entertainment,62.50,3536.65,1.77
+EUR,healthcare,30.00,3536.65,0.85
+EUR,other,19.95,3536.65,0.56
+JPY,shopping,74.20,74.20,100.00
+USD,travel,120.00,149.98,80.01
+USD,subscriptions,29.98,149.98,19.99

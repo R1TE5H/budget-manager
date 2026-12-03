@@ -17,21 +17,21 @@ def db(tmp_path):
 
 
 def test_add_list_report_undo(db, capsys):
-    assert main(["--file", db, "add", "--kind", "expense", "--category", "food", "--amount", "18.50", "--date", "2026-10-01"]) == 0
-    assert main(["--file", db, "list", "--month", "2026-10"]) == 0
+    assert main(["--file", db, "add", "--kind", "expense", "--category", "food", "--amount", "18.50", "--date", "2026-11-01"]) == 0
+    assert main(["--file", db, "list", "--month", "2026-11"]) == 0
     assert "1 transaction(s)" in capsys.readouterr().out
 
-    main(["--file", db, "report", "--month", "2026-10"])
+    main(["--file", db, "report", "--month", "2026-11"])
     assert "Balance:      -18.50" in capsys.readouterr().out
 
     assert main(["--file", db, "undo"]) == 0
     main(["--file", db, "list"])
-    assert "20 transaction(s)" in capsys.readouterr().out
+    assert "34 transaction(s)" in capsys.readouterr().out
 
 
 def test_list_with_no_filters_shows_everything(db, capsys):
     main(["--file", db, "list"])
-    assert "20 transaction(s)" in capsys.readouterr().out
+    assert "34 transaction(s)" in capsys.readouterr().out
 
 
 def test_add_negative_amount_is_rejected(db, capsys):

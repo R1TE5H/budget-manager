@@ -45,3 +45,4 @@ def test_unknown_category_rejected():
 def test_income_category_not_allowed_for_expense():
     with pytest.raises(ValidationError, match="expense category must be one of"):
         Transaction(date="2026-09-04", kind="expense", category="salary", amount="5", currency="EUR")
+

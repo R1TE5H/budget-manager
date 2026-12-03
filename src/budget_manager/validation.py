@@ -33,7 +33,9 @@ def parse_amount(value: str) -> float | ValidationError:
         amount = float(text)
     except ValueError:
         raise ValidationError(f"amount must be a number like 18.50 (got {text!r})")
-    if not math.isfinite(amount) or amount <= 0:
+    if not math.isfinite(amount):
+        raise ValidationError(f"amount must be a finite number (got {text!r})")
+    if amount <= 0:
         raise ValidationError(f"amount must be > 0 (got {text!r})")
     if round(amount, 2) != amount:
         raise ValidationError(f"amount must have at most 2 decimal places (got {text!r})")

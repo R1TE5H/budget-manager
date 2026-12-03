@@ -40,6 +40,6 @@ def test_wrong_header_rejected(tmp_path):
 
 
 def test_sample_files():
-    assert len(load_transactions(DATA / "sample_transactions.csv")[0]) == 20
+    assert len(load_transactions(DATA / "sample_transactions.csv")[0]) == 34
     valid, errors = load_transactions(DATA / "import_example.csv")
     assert (len(valid), len(errors)) == (2, 11)

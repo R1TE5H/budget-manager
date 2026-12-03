@@ -45,3 +45,14 @@ def test_unknown_category_rejected():
 def test_income_category_not_allowed_for_expense():
     with pytest.raises(ValidationError, match="expense category must be one of"):
         Transaction(date="2026-09-04", kind="expense", category="salary", amount="5", currency="EUR")
+
+
+@pytest.mark.parametrize("raw", ["inf", "-inf", "nan"])
+def test_non_finite_amounts_rejected(raw):
+    with pytest.raises(ValidationError, match="amount must be a finite number"):
+        parse_amount(raw)
+
+
+def test_empty_id_rejected():
+    with pytest.raises(ValidationError, match="id is required"):
+        Transaction(id=" ", date="2026-09-04", kind="expense", category="food", amount="5", currency="EUR")

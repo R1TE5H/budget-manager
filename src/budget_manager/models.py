@@ -1,7 +1,7 @@
 import uuid
 from enum import StrEnum
 
-from budget_manager.validation import parse_amount, parse_choice, parse_date
+from budget_manager.validation import parse_amount, parse_choice, parse_date, required
 
 class Kind(StrEnum):
     INCOME = "income"
@@ -71,7 +71,7 @@ class Transaction:
         self.category = parse_category(category, self.kind)
         self.amount = parse_amount(amount)
         self.currency = parse_currency(currency)
-        self.id = id if id is not None else str(uuid.uuid4())
+        self.id = required(id, "id") if id is not None else str(uuid.uuid4())
 
     def __eq__(self, other):
         return isinstance(other, Transaction) and vars(self) == vars(other)

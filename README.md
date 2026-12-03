@@ -3,7 +3,6 @@
 A command-line budget manager. It stores transactions in a CSV file,
 validates every input before saving it, and analyses the data with pandas.
 
-Reviewed commit: `TODO`
 
 ## Setup
 
